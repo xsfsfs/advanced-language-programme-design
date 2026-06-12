@@ -38,3 +38,8 @@ cd lab01
 idf.py build
 idf.py -p <PORT> flash monitor
 ```
+
+实验结果：
+
+- LED 闪烁运行结果见 [lab01/4377629e49f34451435f0e299f49130f.jpg](lab01/4377629e49f34451435f0e299f49130f.jpg)
+- 串口打印结果见 [lab01/702d2664ead67228eacf2ebbfd279aeb.jpg](lab01/702d2664ead67228eacf2ebbfd279aeb.jpg)
