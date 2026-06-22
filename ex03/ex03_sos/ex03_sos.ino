@@ -25,11 +25,20 @@ int patternIndex = 0;
 unsigned long previousMillis = 0;
 
 void applyPatternStep() {
-  digitalWrite(LED_PIN, PATTERN[patternIndex] > 0 ? HIGH : LOW);
+  bool ledOn = PATTERN[patternIndex] > 0;
+  digitalWrite(LED_PIN, ledOn ? HIGH : LOW);
+
+  if (ledOn) {
+    Serial.println(PATTERN[patternIndex] == DASH_MS ? "DASH" : "DOT");
+  } else {
+    Serial.println("GAP");
+  }
 }
 
 void setup() {
+  Serial.begin(115200);
   pinMode(LED_PIN, OUTPUT);
+  Serial.println("ex03: SOS playback started");
   previousMillis = millis();
   applyPatternStep();
 }
