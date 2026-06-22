@@ -43,3 +43,10 @@ idf.py -p <PORT> flash monitor
 
 - LED 闪烁运行结果见 [lab01/4377629e49f34451435f0e299f49130f.jpg](lab01/4377629e49f34451435f0e299f49130f.jpg)
 - 串口打印结果见 [lab01/702d2664ead67228eacf2ebbfd279aeb.jpg](lab01/702d2664ead67228eacf2ebbfd279aeb.jpg)
+
+## More Arduino labs and assignments
+
+- [lab02](lab02/README.md): Arduino LED blink and SOS examples.
+- [lab03](lab03/README.md): ESP32 LED breathing examples.
+- [ex02](ex02/README.md): 1Hz LED blink using `millis()`.
+- [ex03](ex03/README.md): SOS LED message using `millis()` with result media.
