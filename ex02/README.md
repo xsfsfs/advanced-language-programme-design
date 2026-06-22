@@ -11,3 +11,12 @@ if (currentMillis - previousMillis >= interval) {
 ```
 
 This pattern keeps working correctly across rollover.
+
+Reference: <https://docs.arduino.cc/language-reference/en/functions/time/millis/>
+
+## Run
+
+1. Open `ex02_blink1hz/ex02_blink1hz.ino` in Arduino IDE.
+2. Select the ESP32 board and port.
+3. Upload the sketch.
+4. Open Serial Monitor at 115200 baud. The LED should toggle every 500 ms, producing one full on/off cycle per second.
