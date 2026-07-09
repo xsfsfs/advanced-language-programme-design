@@ -1,10 +1,9 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-// --- WiFi 设置 ---
-const char* ssid = "YOUR_WIFI_SSID";
-const char* password = "YOUR_WIFI_PASSWORD";
 
+const char* ap_ssid = "ESP32-LAB108";
+const char* ap_pass = "12345678"; // 至少8位
 // --- 引脚与 PWM 设置 ---
 const int LED_PIN = 2;       // 板载 LED 引脚 (或外接 LED 引脚)
 const int freq = 5000;       // PWM 频率 5000Hz
@@ -99,15 +98,12 @@ void setup() {
   ledcWrite(LED_PIN, 0); // 开机默认熄灭
 
   // 2. 连接 WiFi
-  WiFi.begin(ssid, password);
-  Serial.print("正在连接 WiFi");
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
-  Serial.println("\nWiFi 连接成功!");
-  Serial.print("请在浏览器中访问: http://");
-  Serial.println(WiFi.localIP());
+  WiFi.mode(WIFI_AP);
+  WiFi.softAP(ap_ssid, ap_pass);
+
+  Serial.println("AP已开启");
+  Serial.print("AP IP: ");
+  Serial.println(WiFi.softAPIP());
 
   // 3. 注册 Web 路由
   server.on("/", handleRoot);          // 绑定主页界面

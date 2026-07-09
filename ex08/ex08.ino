@@ -1,10 +1,8 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-// --- WiFi 设置 ---
-const char* ssid = "YOUR_WIFI_SSID";
-const char* password = "YOUR_WIFI_PASSWORD";
-
+const char* ap_ssid = "ESP32-LAB108";
+const char* ap_pass = "12345678"; // 至少8位
 // --- 引脚设置 ---
 const int LED_PIN = 2;       // 板载报警指示灯
 const int TOUCH_PIN = 4;     // 触摸防区传感器 (T0)
@@ -244,15 +242,13 @@ void setup() {
   pinMode(LED_PIN, OUTPUT);
   digitalWrite(LED_PIN, LOW);
 
-  WiFi.begin(ssid, password);
-  Serial.print("正在连接 WiFi");
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
-  Serial.println("\nWiFi 连接成功!");
-  Serial.print("请在浏览器中访问安防面板: http://");
-  Serial.println(WiFi.localIP());
+  WiFi.mode(WIFI_AP);
+  WiFi.softAP(ap_ssid, ap_pass);
+
+  Serial.println("AP已开启");
+  Serial.print("AP IP: ");
+  Serial.println(WiFi.softAPIP());
+
 
   server.on("/", handleRoot);
   server.on("/arm", handleArm);

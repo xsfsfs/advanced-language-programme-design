@@ -1,9 +1,8 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-// --- WiFi 设置 ---
-const char* ssid = "YOUR_WIFI_SSID";
-const char* password = "YOUR_WIFI_PASSWORD";
+const char* ap_ssid = "ESP32-LAB108";
+const char* ap_pass = "12345678"; // 至少8位
 
 // --- 传感器设置 ---
 const int TOUCH_PIN = 4;     // 触摸防区传感器引脚 (T0)
@@ -209,7 +208,7 @@ String getHTML() {
             sensorValueEl.innerText = rawValue;
 
             // ================== 【已标定】 ==================
-            const TOUCH_MAX = 1500; // 没摸时的基准值（圆环为空）
+            const TOUCH_MAX = 1600; // 没摸时的基准值（圆环为空）
             const TOUCH_MIN = 0;    // 摸紧时的最低值（圆环为满）
             // ===============================================
 
@@ -261,16 +260,13 @@ void handleGetSensorData() {
 
 void setup() {
   Serial.begin(115200);
-  
-  WiFi.begin(ssid, password);
-  Serial.print("正在连接 WiFi");
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
-  Serial.println("\nWiFi 连接成功!");
-  Serial.print("请访问: http://");
-  Serial.println(WiFi.localIP());
+
+  WiFi.mode(WIFI_AP);
+  WiFi.softAP(ap_ssid, ap_pass);
+
+  Serial.println("AP已开启");
+  Serial.print("AP IP: ");
+  Serial.println(WiFi.softAPIP());
 
   server.on("/", handleRoot);
   server.on("/getSensorData", handleGetSensorData);
